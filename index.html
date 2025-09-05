@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario sobre Redes Sociales en la Educación</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 1.5rem;
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .question-card {
+            background-color: #f7fafc;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #e2e8f0;
+        }
+        .option {
+            cursor: pointer;
+            padding: 0.75rem 1.25rem;
+            margin-bottom: 0.75rem;
+            border-radius: 0.5rem;
+            border: 1px solid #d1d5db;
+            transition: all 0.3s ease;
+        }
+        .option:hover {
+            background-color: #f1f5f9;
+        }
+        .option.correct {
+            background-color: #d1fae5;
+            border-color: #34d399;
+            color: #065f46;
+        }
+        .option.incorrect {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+        .option.correct:hover, .option.incorrect:hover {
+            opacity: 0.9;
+        }
+        .rationale {
+            margin-top: 0.5rem;
+            padding: 0.5rem;
+            background-color: #f3f4f6;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            color: #4b5563;
+        }
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            color: #ffffff;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .btn-blue {
+            background-color: #3b82f6;
+        }
+        .btn-blue:hover {
+            background-color: #2563eb;
+        }
+        .btn-green {
+            background-color: #10b981;
+        }
+        .btn-green:hover {
+            background-color: #059669;
+        }
+        .final-score {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: #ecfdf5;
+            border-radius: 0.75rem;
+            border: 2px solid #34d399;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <div class="container">
+        <h1 class="text-3xl font-bold text-center text-gray-800 mb-4">Cuestionario sobre Redes Sociales en la Educación</h1>
+        <p class="text-center text-gray-600 mb-8">Responde las siguientes preguntas basadas en el documento proporcionado.</p>
+
+        <div id="quiz-container"></div>
+        <div id="score-container" class="hidden"></div>
+
+        <div class="button-group hidden" id="action-buttons">
+            <button id="restart-quiz" class="btn btn-blue">Volver a Intentarlo</button>
+            <button id="show-incorrect" class="btn btn-green">Ver Respuestas Incorrectas</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const quizData = {
+                "questions": [
+                    {
+                        "questionNumber": 1,
+                        "question": "Si publicamos contenido a través de los canales de comunicación digital que establezca el centro educativo estamos desarrollando la competencia:",
+                        "answerOptions": [
+                            { "text": "Desarrollo profesional digital continuo.", "rationale": "Esta competencia se relaciona con la actualización constante de habilidades digitales, no con la publicación de contenido del centro educativo.", "isCorrect": false },
+                            { "text": "Comunicación organizativa.", "rationale": "Esta es la competencia correcta ya que se refiere al uso de canales digitales para la comunicación institucional del centro educativo.", "isCorrect": true },
+                            { "text": "Protección de datos personales, privacidad, seguridad y bienestar digital.", "rationale": "Esta competencia está ligada a la protección de información personal, no a la difusión de contenido a través de los canales del centro.", "isCorrect": false },
+                            { "text": "Uso responsable y bienestar digital.", "rationale": "Esta competencia se centra en el uso ético y consciente de las tecnologías, no en la comunicación oficial de una organización.", "isCorrect": false }
+                        ]
+                    },
+                    {
+                        "questionNumber": 2,
+                        "question": "El desarrollo profesional digital continuo implica:",
+                        "answerOptions": [
+                            { "text": "Publicar y difundir contenidos a través de los canales de comunicación digital.", "rationale": "Esto se relaciona con la competencia de comunicación organizativa.", "isCorrect": false },
+                            { "text": "Debatir en redes profesionales y comunidades de aprendizaje.", "rationale": "Esta es la respuesta correcta, ya que el desarrollo profesional continuo implica participar activamente en la comunidad profesional para mantenerse actualizado.", "isCorrect": true },
+                            { "text": "Conocer las estrategias pedagógicas que les permitan conectar con las necesidades del alumnado.", "rationale": "Aunque es parte del desarrollo profesional, no es la definición principal del desarrollo profesional digital continuo.", "isCorrect": false },
+                            { "text": "Diseñar propuestas pedagógicas para el desarrollo y evaluación de la competencia digital.", "rationale": "Esto es parte de la función de un docente, pero no el concepto central del desarrollo profesional digital continuo.", "isCorrect": false }
+                        ]
+                    },
+                    {
+                        "questionNumber": 3,
+                        "question": "Si utilizamos las tecnologías digitales para resolver problemas cotidianos de forma creativa y crítica desarrollamos la competencia:",
+                        "answerOptions": [
+                            { "text": "Uso responsable y bienestar digital.", "rationale": "Esta competencia se enfoca en la seguridad y el bienestar, no en la resolución creativa de problemas.", "isCorrect": false },
+                            { "text": "Comunicación, colaboración y ciudadanía digital.", "rationale": "Esta competencia se relaciona con la interacción con otros, no con la resolución de problemas individuales.", "isCorrect": false },
+                            { "text": "Resolución de problemas.", "rationale": "La resolución de problemas es la competencia que implica el uso de herramientas digitales para solucionar retos de forma crítica y creativa.", "isCorrect": true },
+                            { "text": "Desarrollo profesional digital continuo.", "rationale": "Esta competencia se refiere al aprendizaje continuo, no a la aplicación de habilidades para resolver problemas prácticos.", "isCorrect": false }
+                        ]
+                    },
+                    {
+                        "questionNumber": 4,
+                        "question": "Los servicios de las redes sociales nos permiten:",
+                        "answerOptions": [
+                            { "text": "Crear una cuenta de usuario con un perfil que nos identifique.", "rationale": "Aunque esto es posible, no es la única funcionalidad que ofrecen las redes sociales.", "isCorrect": false },
+                            { "text": "Comunicarnos con otras personas.", "rationale": "Aunque la comunicación es una función clave, no es lo único que nos permiten hacer.", "isCorrect": false },
+                            { "text": "Compartir contenido.", "rationale": "Aunque compartir contenido es una función importante, no es la única que ofrecen.", "isCorrect": false },
+                            { "text": "Todas las respuestas anteriores son correctas.", "rationale": "Las redes sociales son plataformas multifuncionales que permiten la creación de perfiles, la comunicación y el intercambio de contenido.", "isCorrect": true }
+                        ]
+                    },
+                    {
+                        "questionNumber": 5,
+                        "question": "Entre las redes sociales más utilizadas por los usuarios se encuentran:",
+                        "answerOptions": [
+                            { "text": "Instagram.", "rationale": "Si bien Instagram es una red social popular, la opción que incluye todas las respuestas correctas es la más precisa.", "isCorrect": false },
+                            { "text": "YouTube.", "rationale": "Si bien YouTube es una red social popular, la opción que incluye todas las respuestas correctas es la más precisa.", "isCorrect": false },
+                            { "text": "TikTok.", "rationale": "Si bien TikTok es una red social popular, la opción que incluye todas las respuestas correctas es la más precisa.", "isCorrect": false },
+                            { "text": "Todas las respuestas anteriores son correctas.", "rationale": "Instagram, YouTube y TikTok son todas redes sociales muy populares a nivel mundial.", "isCorrect": true }
+                        ]
+                    },
+                    {
+                        "questionNumber": 6,
+                        "question": "Si queremos crear un perfil en una red social que solo esté pensada para un entorno profesional debemos elegir:",
+                        "answerOptions": [
+                            { "text": "TikTok.", "rationale": "TikTok es una red social de entretenimiento, no profesional.", "isCorrect": false },
+                            { "text": "Instagram.", "rationale": "Instagram es una red social orientada al contenido visual y personal, no al entorno profesional.", "isCorrect": false },
+                            { "text": "Linkedin.", "rationale": "LinkedIn es la red social más reconocida y utilizada para establecer contactos y relaciones profesionales.", "isCorrect": true },
+                            { "text": "Ninguna de las respuestas anteriores es correcta.", "rationale": "LinkedIn es la respuesta correcta.", "isCorrect": false }
+                        ]
+                    },
+                    {
+                        "questionNumber": 7,
+                        "question": "¿Qué tipos de redes sociales podemos encontrar en función de la base de especialización?",
+                        "answerOptions": [
+                            { "text": "Redes sociales simples y verticales.", "rationale": "La clasificación correcta es por horizontales y verticales.", "isCorrect": false },
+                            { "text": "Redes sociales horizontales y verticales.", "rationale": "Las redes horizontales son las que no tienen una temática definida, mientras que las verticales se centran en un tema específico.", "isCorrect": true },
+                            { "text": "Redes sociales similares a Facebook y Twitter.", "rationale": "Aunque estas son ejemplos, no son una clasificación formal de redes sociales.", "isCorrect": false },
+                            { "text": "Ninguna de las respuestas anteriores es correcta.", "rationale": "La respuesta correcta está en la lista.", "isCorrect": false }
+                        ]
+                    },
+                    {
+                        "questionNumber": 8,
+                        "question": "Si pensamos en LinkedIn podemos clasificarla como:",
+                        "answerOptions": [
+                            { "text": "Una red social horizontal.", "rationale": "Una red social horizontal es aquella que no tiene una temática definida, como Facebook.", "isCorrect": false },
+                            { "text": "Una red social vertical especializada en una temática concreta.", "rationale": "LinkedIn es una red social vertical porque se especializa en el ámbito profesional.", "isCorrect": true },
+                            { "text": "Una red social vertical especializada en un contenido concreto.", "rationale": "Esta descripción podría ser más adecuada para plataformas como YouTube o TikTok, que se centran en el vídeo.", "isCorrect": false },
+                            { "text": "Todas las respuestas anteriores son correctas.", "rationale": "Solo una de las opciones es la correcta.", "isCorrect": false }
+                        ]
+                    },
+                    {
+                        "questionNumber": 9,
+                        "question": "Si pensamos en YouTube o TikTok podemos clasificarlo como:",
+                        "answerOptions": [
+                            { "text": "Una red social horizontal.", "rationale": "Las redes horizontales no tienen una temática específica, como Facebook o Twitter.", "isCorrect": false },
+                            { "text": "Una red social vertical especializada en una temática concreta.", "rationale": "Esta descripción se aplicaría a redes como LinkedIn, que se centran en una temática (profesional).", "isCorrect": false },
+                            { "text": "Una red social vertical especializada en un contenido concreto.", "rationale": "Tanto YouTube como TikTok se centran en un tipo de contenido específico: el video.", "isCorrect": true },
+                            { "text": "Ninguna de las respuestas anteriores es correcta.", "rationale": "La respuesta correcta está en la lista.", "isCorrect": false }
+                        ]
+                    },
+                    {
+                        "questionNumber": 10,
+                        "question": "Una red social educativa es:",
+                        "answerOptions": [
+                            { "text": "Un claustro con una buena comunicación.", "rationale": "Un claustro puede tener una buena comunicación, pero no es por definición una red social educativa.", "isCorrect": false },
+                            { "text": "Un espacio no necesariamente digital en el que los docentes interactúan.", "rationale": "Una red social educativa es un entorno digital, a diferencia de los encuentros en persona.", "isCorrect": false },
+                            { "text": "Un entorno digital de participación entre personas interesadas en el mundo educativo.", "rationale": "Una red social educativa es un entorno digital creado específicamente para la participación e interacción de la comunidad educativa.", "isCorrect": true },
+                            { "text": "Todas las respuestas anteriores son correctas.", "rationale": "Solo una de las opciones es la correcta.", "isCorrect": false }
+                        ]
+                    },
+                    {
+                        "questionNumber": 11,
+                        "question": "Entre las plataformas para crear redes sociales verticales están:",
+                        "answerOptions": [
+                            { "text": "Google Classroom.", "rationale": "Google Classroom es una plataforma de gestión del aprendizaje, no para crear una red social vertical.", "isCorrect": false },
+                            { "text": "YouTube.", "rationale": "YouTube es una red social, pero no una plataforma para crear redes sociales verticales.", "isCorrect": false },
+                            { "text": "Google Currents.", "rationale": "Google Currents fue una red social de nicho enfocada en la comunicación interna, un ejemplo de red social vertical.", "isCorrect": true },
+                            { "text": "Todas las respuestas anteriores son correctas.", "rationale": "Solo una de las opciones es la correcta.", "isCorrect": false }
+                        ]
+                    },
+                    {
+                        "questionNumber": 12,
+                        "question": "Entre las plataformas creadas originalmente con un enfoque educativo están:",
+                        "answerOptions": [
+                            { "text": "Google Classroom.", "rationale": "Google Classroom fue creado desde el principio como una plataforma para el entorno educativo.", "isCorrect": true },
+                            { "text": "YouTube.", "rationale": "YouTube se creó originalmente como una plataforma para compartir videos, no específicamente con un enfoque educativo.", "isCorrect": false },
+                            { "text": "Google Currents.", "rationale": "Google Currents fue una red social de nicho, pero no se creó con un enfoque puramente educativo.", "isCorrect": false },
+                            { "text": "Ninguna de las respuestas anteriores es correcta.", "rationale": "La respuesta correcta es Google Classroom.", "isCorrect": false }
+                        ]
+                    },
+                    {
+                        "questionNumber": 13,
+                        "question": "La reputación digital positiva implica:",
+                        "answerOptions": [
+                            { "text": "Ser consciente de tu marca digital educativa.", "rationale": "La reputación digital se basa en la imagen que proyectas en línea.", "isCorrect": false },
+                            { "text": "Planificar desde el principio tu comportamiento en la red.", "rationale": "La reputación se construye con acciones y planificación.", "isCorrect": false },
+                            { "text": "Apostar por el diálogo en la red.", "rationale": "El diálogo constructivo es fundamental para una buena reputación.", "isCorrect": false },
+                            { "text": "Todas las respuestas anteriores son correctas.", "rationale": "Una reputación digital positiva implica ser consciente, planificar tu comportamiento y participar en diálogos constructivos.", "isCorrect": true }
+                        ]
+                    },
+                    {
+                        "questionNumber": 14,
+                        "question": "Entre las tareas que debemos hacer para abrirnos un perfil en una red social están:",
+                        "answerOptions": [
+                            { "text": "Elegir una bio auténtica.", "rationale": "Una biografía auténtica es clave para un buen perfil.", "isCorrect": false },
+                            { "text": "Seleccionar una imagen personal o un avatar que nos identifique.", "rationale": "Una imagen reconocible es fundamental.", "isCorrect": false },
+                            { "text": "Conocer cómo funciona la red social en cuestión.", "rationale": "Es vital conocer las reglas y dinámicas de la plataforma para un buen uso.", "isCorrect": false },
+                            { "text": "Todas las respuestas anteriores son correctas.", "rationale": "Todas las opciones son pasos necesarios para crear un perfil social de manera efectiva.", "isCorrect": true }
+                        ]
+                    },
+                    {
+                        "questionNumber": 15,
+                        "question": "La regla 4-1-1 consiste en:",
+                        "answerOptions": [
+                            { "text": "Comparte 4 contenidos que funcionan.", "rationale": "La regla 4-1-1 se refiere a la proporción de contenido que se comparte.", "isCorrect": false },
+                            { "text": "Comparte 1 contenido que sea bueno.", "rationale": "Esta es parte de la regla, pero no la describe por completo.", "isCorrect": false },
+                            { "text": "Comparte 1 contenido que sea un experimento.", "rationale": "Esta es parte de la regla, pero no la describe por completo.", "isCorrect": false },
+                            { "text": "Todas las respuestas anteriores son correctas.", "rationale": "La regla 4-1-1 implica compartir 4 contenidos de otros, 1 contenido original propio y 1 contenido experimental.", "isCorrect": true }
+                        ]
+                    },
+                    {
+                        "questionNumber": 16,
+                        "question": "La identidad digital se apoya en dos nodos:",
+                        "answerOptions": [
+                            { "text": "Nodo educativo y nodo social.", "rationale": "No son los nodos principales de la identidad digital.", "isCorrect": false },
+                            { "text": "Nodo personal y nodo digital.", "rationale": "No son los nodos principales de la identidad digital.", "isCorrect": false },
+                            { "text": "Nodo personal y nodo social.", "rationale": "Estos son los dos pilares de la identidad digital, lo que eres (personal) y lo que proyectas (social).", "isCorrect": true },
+                            { "text": "Ninguna de las respuestas anteriores es correcta.", "rationale": "La respuesta correcta está en la lista.", "isCorrect": false }
+                        ]
+                    },
+                    {
+                        "questionNumber": 17,
+                        "question": "La identidad digital se construye:",
+                        "answerOptions": [
+                            { "text": "De manera subjetiva en función de cómo me ven los demás.", "rationale": "La identidad digital no es totalmente subjetiva.", "isCorrect": false },
+                            { "text": "De forma indirecta a través de mi huella digital.", "rationale": "Aunque la huella digital es parte, la identidad se construye de forma activa.", "isCorrect": false },
+                            { "text": "A través de las interacciones sociales que tenemos en los espacios digitales.", "rationale": "La identidad digital se construye de forma dinámica a través de las interacciones y la huella digital, no solo con las interacciones sociales.", "isCorrect": false },
+                            { "text": "Todas las respuestas anteriores son correctas.", "rationale": "La identidad digital se construye de forma compleja a través de la percepción de los demás, la huella digital y las interacciones sociales.", "isCorrect": true }
+                        ]
+                    },
+                    {
+                        "questionNumber": 18,
+                        "question": "La identidad digital está fragmentada porque:",
+                        "answerOptions": [
+                            { "text": "Depende de las redes sociales en las que interactuamos y el número de usuarios que nos sigan.", "rationale": "Esta es una característica, pero no la razón principal de la fragmentación.", "isCorrect": false },
+                            { "text": "La construimos en distintos medios, está en constante evolución y es trazable por nuestra huella.", "rationale": "Esta es la razón principal de la fragmentación: se construye en diferentes plataformas y evoluciona con el tiempo.", "isCorrect": true },
+                            { "text": "No es la misma que nuestra identidad analógica y tiene un desarrollo completamente en paralelo a la misma.", "rationale": "Aunque no es idéntica, la identidad digital y analógica están conectadas.", "isCorrect": false },
+                            { "text": "Ninguna de las respuestas anteriores es correcta.", "rationale": "La respuesta correcta está en la lista.", "isCorrect": false }
+                        ]
+                    },
+                    {
+                        "questionNumber": 19,
+                        "question": "Un docente que desarrolle su identidad digital debe:",
+                        "answerOptions": [
+                            { "text": "Ser activo en redes sociales en su tiempo libre.", "rationale": "La identidad digital profesional va más allá del tiempo libre.", "isCorrect": false },
+                            { "text": "Ser un perfil pasivo en redes solo consumiendo los recursos que comparten otros docentes.", "rationale": "Esto no es desarrollar una identidad digital, sino simplemente consumir contenido.", "isCorrect": false },
+                            { "text": "Ser un docente conectado y conector con el conjunto de la comunidad educativa.", "rationale": "Un docente que desarrolla su identidad digital debe ser activo y establecer conexiones con otros miembros de la comunidad educativa.", "isCorrect": true },
+                            { "text": "Ninguna de las respuestas anteriores es correcta.", "rationale": "La respuesta correcta está en la lista.", "isCorrect": false }
+                        ]
+                    },
+                    {
+                        "questionNumber": 20,
+                        "question": "Entre las características de un docente con un perfil activo en redes sociales están:",
+                        "answerOptions": [
+                            { "text": "Un perfil orientado a la participación.", "rationale": "La participación es clave en un perfil activo.", "isCorrect": false },
+                            { "text": "Líder de la comunidad educativa.", "rationale": "Esto es un posible resultado, pero no una característica inherente al perfil activo.", "isCorrect": false },
+                            { "text": "Un acompañante en los procesos de desarrollo personal.", "rationale": "Esto es un rol que puede tener, pero no una característica principal.", "isCorrect": false },
+                            { "text": "Todas las respuestas anteriores son correctas.", "rationale": "Un docente activo se orienta a la participación, puede ser un líder y acompañar a otros.", "isCorrect": true }
+                        ]
+                    },
+                    {
+                        "questionNumber": 21,
+                        "question": "La persona que se responsabiliza de gestionar la presencia del centro educativo en los diferentes medios sociales será:",
+                        "answerOptions": [
+                            { "text": "El responsable TIC del centro.", "rationale": "El responsable TIC no es necesariamente el encargado de la comunicación en redes sociales.", "isCorrect": false },
+                            { "text": "El community manager del centro.", "rationale": "El community manager es el profesional encargado de gestionar la comunidad y la presencia en redes sociales de una organización.", "isCorrect": true },
+                            { "text": "Cualquier docente del claustro.", "rationale": "Si bien cualquier docente puede participar, debe haber un responsable designado.", "isCorrect": false },
+                            { "text": "Ninguna de las respuestas anteriores es correcta.", "rationale": "La respuesta correcta es el community manager.", "isCorrect": false }
+                        ]
+                    },
+                    {
+                        "questionNumber": 22,
+                        "question": "El público objetivo de la comunicación del centro educativo es:",
+                        "answerOptions": [
+                            { "text": "Solo los estudiantes de nuestro centro educativo.", "rationale": "El público objetivo es más amplio que solo los estudiantes.", "isCorrect": false },
+                            { "text": "Solo los docentes de nuestro centro educativo.", "rationale": "El público objetivo es más amplio que solo los docentes.", "isCorrect": false },
+                            { "text": "Tanto las familias, como los docentes y los estudiantes del centro educativo.", "rationale": "La comunicación del centro debe dirigirse a toda la comunidad educativa: estudiantes, familias y docentes.", "isCorrect": true },
+                            { "text": "Ninguna de las respuestas anteriores es correcta.", "rationale": "La respuesta correcta está en la lista.", "isCorrect": false }
+                        ]
+                    },
+                    {
+                        "questionNumber": 23,
+                        "question": "La presencia en redes sociales de los centros educativos es importante porque:",
+                        "answerOptions": [
+                            { "text": "Le da visibilidad al centro.", "rationale": "La visibilidad es una de las razones principales.", "isCorrect": false },
+                            { "text": "Empoderan y dan valor al trabajo que se realiza a diario.", "rationale": "También es una razón importante, ya que visibiliza el trabajo del centro.", "isCorrect": false },
+                            { "text": "Posicionan el centro.", "rationale": "El posicionamiento es clave en el mundo digital.", "isCorrect": false },
+                            { "text": "Todas las respuestas anteriores son correctas.", "rationale": "La presencia en redes sociales ayuda a la visibilidad, el empoderamiento y el posicionamiento del centro educativo.", "isCorrect": true }
+                        ]
+                    },
+                    {
+                        "questionNumber": 24,
+                        "question": "Las redes sociales permiten al centro:",
+                        "answerOptions": [
+                            { "text": "Ser únicamente una vía de comunicación con los docentes.", "rationale": "Las redes sociales no se limitan a la comunicación con docentes.", "isCorrect": false },
+                            { "text": "Convertirlo en un referente educativo para los demás.", "rationale": "Al gestionar su presencia en redes, un centro puede convertirse en un referente.", "isCorrect": true },
+                            { "text": "Exclusivamente ser útil para que los estudiantes sepan las noticias del centro.", "rationale": "Las redes sociales tienen un uso más amplio que solo informar a los estudiantes.", "isCorrect": false },
+                            { "text": "Ninguna de las respuestas anteriores es correcta.", "rationale": "La respuesta correcta está en la lista.", "isCorrect": false }
+                        ]
+                    },
+                    {
+                        "questionNumber": 25,
+                        "question": "La identidad digital del centro educativo está vinculada a:",
+                        "answerOptions": [
+                            { "text": "La interacción que genere en sus redes sociales.", "rationale": "La interacción es una parte importante de la identidad digital.", "isCorrect": false },
+                            { "text": "El contenido que comparta en sus redes sociales.", "rationale": "El contenido compartido también define la identidad digital.", "isCorrect": false },
+                            { "text": "Su reputación digital.", "rationale": "La reputación digital es un pilar de la identidad digital.", "isCorrect": false },
+                            { "text": "Todas las respuestas anteriores son correctas.", "rationale": "La identidad digital de un centro es el resultado de la interacción, el contenido y la reputación en línea.", "isCorrect": true }
+                        ]
+                    },
+                    {
+                        "questionNumber": 26,
+                        "question": "La marca digital del centro está ligada a:",
+                        "answerOptions": [
+                            { "text": "La identidad digital del centro educativo.", "rationale": "La marca digital está directamente ligada a la identidad del centro en línea.", "isCorrect": true },
+                            { "text": "La presencia en la red del centro educativo.", "rationale": "Aunque la presencia es un factor, no es el único.", "isCorrect": false },
+                            { "text": "La red de contactos del centro educativo.", "rationale": "La red de contactos es un componente, pero no el principal.", "isCorrect": false },
+                            { "text": "Todas las respuestas anteriores son correctas.", "rationale": "La respuesta correcta es la identidad digital.", "isCorrect": false }
+                        ]
+                    },
+                    {
+                        "questionNumber": 27,
+                        "question": "Entre las características que debemos tener en cuenta para crear un perfil en redes de nuestro centro están:",
+                        "answerOptions": [
+                            { "text": "El nombre.", "rationale": "El nombre del perfil es fundamental para la identificación.", "isCorrect": false },
+                            { "text": "La imagen.", "rationale": "La imagen visual es clave para la marca.", "isCorrect": false },
+                            { "text": "La descripción del perfil.", "rationale": "La descripción ayuda a comunicar la misión del centro.", "isCorrect": false },
+                            { "text": "Todas las respuestas anteriores son correctas.", "rationale": "Todas las opciones son elementos cruciales al crear un perfil en redes sociales para un centro educativo.", "isCorrect": true }
+                        ]
+                    }
+                ]
+            };
+
+            const quizContainer = document.getElementById('quiz-container');
+            const scoreContainer = document.getElementById('score-container');
+            const actionButtons = document.getElementById('action-buttons');
+            const restartButton = document.getElementById('restart-quiz');
+            const showIncorrectButton = document.getElementById('show-incorrect');
+
+            let currentQuestionIndex = 0;
+            let score = 0;
+            let incorrectAnswers = [];
+
+            function loadQuestion(index) {
+                const questionData = quizData.questions[index];
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.innerHTML = `
+                    <p class="text-xl font-semibold text-gray-700 mb-4">${questionData.questionNumber}. ${questionData.question}</p>
+                    <div class="options">
+                        ${questionData.answerOptions.map((option, optionIndex) => `
+                            <div class="option" data-index="${optionIndex}">${option.text}</div>
+                        `).join('')}
+                    </div>
+                `;
+                quizContainer.innerHTML = '';
+                quizContainer.appendChild(card);
+
+                const options = card.querySelectorAll('.option');
+                options.forEach(option => {
+                    option.addEventListener('click', () => handleAnswer(option, index));
+                });
+            }
+
+            function handleAnswer(selectedOption, questionIndex) {
+                const options = quizContainer.querySelectorAll('.option');
+                const questionData = quizData.questions[questionIndex];
+                const selectedOptionIndex = parseInt(selectedOption.dataset.index);
+                const isSelectedCorrect = questionData.answerOptions[selectedOptionIndex].isCorrect;
+
+                // Disable all options
+                options.forEach(option => {
+                    option.style.pointerEvents = 'none';
+                });
+
+                if (isSelectedCorrect) {
+                    // Correct answer selected: highlight only the correct one
+                    selectedOption.classList.add('correct');
+                    const rationaleDiv = document.createElement('div');
+                    rationaleDiv.className = 'rationale';
+                    rationaleDiv.textContent = questionData.answerOptions[selectedOptionIndex].rationale;
+                    selectedOption.appendChild(rationaleDiv);
+                    score++;
+                } else {
+                    // Incorrect answer selected: highlight the selected one AND the correct one
+                    selectedOption.classList.add('incorrect');
+                    const rationaleDivSelected = document.createElement('div');
+                    rationaleDivSelected.className = 'rationale';
+                    rationaleDivSelected.textContent = questionData.answerOptions[selectedOptionIndex].rationale;
+                    selectedOption.appendChild(rationaleDivSelected);
+
+                    const correctOption = Array.from(options).find((option, index) => questionData.answerOptions[index].isCorrect);
+                    correctOption.classList.add('correct');
+                    const rationaleDivCorrect = document.createElement('div');
+                    rationaleDivCorrect.className = 'rationale';
+                    rationaleDivCorrect.textContent = questionData.answerOptions.find(o => o.isCorrect).rationale;
+                    correctOption.appendChild(rationaleDivCorrect);
+                    
+                    incorrectAnswers.push(questionIndex);
+                }
+
+                // Add "Siguiente pregunta" button
+                const nextButton = document.createElement('button');
+                nextButton.className = 'btn btn-blue mt-4';
+                nextButton.textContent = 'Siguiente pregunta';
+                quizContainer.appendChild(nextButton);
+                nextButton.addEventListener('click', () => {
+                    currentQuestionIndex++;
+                    if (currentQuestionIndex < quizData.questions.length) {
+                        loadQuestion(currentQuestionIndex);
+                    } else {
+                        showScore();
+                    }
+                });
+            }
+
+            function showScore() {
+                quizContainer.classList.add('hidden');
+                scoreContainer.classList.remove('hidden');
+                actionButtons.classList.remove('hidden');
+
+                const totalQuestions = quizData.questions.length;
+                const incorrectCount = incorrectAnswers.length;
+
+                scoreContainer.innerHTML = `
+                    <div class="final-score">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-2">¡Cuestionario Completo!</h2>
+                        <p class="text-lg text-gray-700">Tu puntaje final es: <span class="font-bold">${score} / ${totalQuestions}</span></p>
+                        <p class="text-lg text-gray-700">Respuestas incorrectas: <span class="font-bold">${incorrectCount}</span></p>
+                    </div>
+                `;
+            }
+
+            function restartQuiz() {
+                currentQuestionIndex = 0;
+                score = 0;
+                incorrectAnswers = [];
+                scoreContainer.classList.add('hidden');
+                actionButtons.classList.add('hidden');
+                quizContainer.classList.remove('hidden');
+                loadQuestion(currentQuestionIndex);
+            }
+
+            function showIncorrectQuestions() {
+                quizContainer.classList.remove('hidden');
+                scoreContainer.classList.add('hidden');
+                actionButtons.classList.add('hidden');
+
+                let htmlContent = '';
+                incorrectAnswers.forEach(index => {
+                    const questionData = quizData.questions[index];
+                    const card = `
+                        <div class="question-card mb-6">
+                            <p class="text-xl font-semibold text-gray-700 mb-4">${questionData.questionNumber}. ${questionData.question}</p>
+                            <div class="options">
+                                ${questionData.answerOptions.map(option => `
+                                    <div class="option ${option.isCorrect ? 'correct' : ''} ${!option.isCorrect && incorrectAnswers.includes(index) ? 'incorrect' : ''}">
+                                        ${option.text}
+                                        <div class="rationale">${option.rationale}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                    htmlContent += card;
+                });
+                quizContainer.innerHTML = htmlContent;
+
+                const newButtons = document.createElement('div');
+                newButtons.className = 'button-group';
+                newButtons.innerHTML = `<button id="restart-from-incorrect" class="btn btn-blue">Volver a Intentarlo</button>`;
+                quizContainer.appendChild(newButtons);
+                document.getElementById('restart-from-incorrect').addEventListener('click', restartQuiz);
+            }
+
+            restartButton.addEventListener('click', restartQuiz);
+            showIncorrectButton.addEventListener('click', showIncorrectQuestions);
+
+            loadQuestion(currentQuestionIndex);
+        });
+    </script>
+</body>
+</html>
